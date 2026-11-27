@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1f1f1f" media="(prefers-color-scheme: dark)">
+    <title>VaultX — Google Material Vault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrap">
+        <!-- Auth Section -->
+        <section id="auth" class="auth">
+            <div class="brand">
+                <div class="g-logo">
+                    <span class="material-symbols-outlined m-icon g-blue">lock</span>
+                </div>
+                <h1 class="brand-title">Vault<span class="g-blue">X</span></h1>
+            </div>
+            <div class="card">
+                <h2 id="aT">Welcome</h2>
+                <p class="s" id="aS"></p>
+                <div class="input-group">
+                    <input class="g-input nm hidden" id="nm" placeholder="Your name (optional)" maxlength="30" autocomplete="off">
+                </div>
+                <div class="pin-container">
+                    <div class="pin" id="p1"></div>
+                    <div class="pin hidden" id="p2"></div>
+                </div>
+                <div class="msg" id="am"></div>
+                <button class="g-btn g-btn-primary" id="aB" disabled>
+                    <span class="btn-label">Continue</span>
+                </button>
+                <div class="auth-actions">
+                    <button class="g-btn-text" id="sw"></button>
+                    <button class="g-btn-text" id="im">
+                        <span class="material-symbols-outlined">restore</span> Restore from backup
+                    </button>
+                    <button class="g-btn-text danger hidden" id="rst">Forgot PIN? Erase device vaults</button>
+                    <input type="file" id="imp" accept=".json" class="hidden">
+                </div>
+            </div>
+            <div class="note">
+                <span class="material-symbols-outlined">security</span>
+                <span>Encrypted in browser with AES-256 using your PIN. Data never leaves this device.</span>
+            </div>
+        </section>
+
+        <!-- Vault Section -->
+        <section id="vault" class="hidden">
+            <header class="app-bar">
+                <div class="brand-sm">
+                    <span class="material-symbols-outlined g-blue">enhanced_encryption</span>
+                    <span class="brand-name">VaultX</span>
+                </div>
+                <div class="app-actions">
+                    <button class="g-btn-outlined sm" id="bk">
+                        <span class="material-symbols-outlined">download</span> Backup
+                    </button>
+                    <button class="g-btn-outlined sm" id="lock">
+                        <span class="material-symbols-outlined">lock</span> Lock
+                    </button>
+                </div>
+            </header>
+            <div class="search-box">
+                <span class="material-symbols-outlined search-icon">search</span>
+                <input class="sr" id="q" placeholder="Search your vault..." autocomplete="off">
+            </div>
+            <div class="tabs-container">
+                <div class="tabs" id="tabs"></div>
+            </div>
+            <div class="vault-meta">
+                <p class="stat" id="stat"></p>
+            </div>
+            <div id="list" class="cards-grid"></div>
+            <button class="g-fab" id="add" aria-label="Add item">
+                <span class="material-symbols-outlined">add</span>
+            </button>
+        </section>
+    </div>
+
+    <!-- Modal / Bottom Sheet -->
+    <div class="ov hidden" id="ov">
+        <div class="sheet">
+            <div class="sheet-header">
+                <h2 id="mT">New item</h2>
+                <button class="g-icon-btn" id="mX" aria-label="Close">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="f">
+                <label>Title</label>
+                <input id="fT" class="g-input" placeholder="e.g. Google Account" maxlength="60">
+            </div>
+            <div class="f">
+                <label>Category</label>
+                <select id="fC" class="g-input">
+                    <option>Password</option>
+                    <option>Card</option>
+                    <option>Note</option>
+                    <option>ID / Document</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="f">
+                <label>Username / ID</label>
+                <input id="fU" class="g-input" autocomplete="off" placeholder="name@gmail.com">
+            </div>
+            <div class="f">
+                <label>Secret (Password / PIN / CVV)</label>
+                <input id="fS" class="g-input" autocomplete="off" placeholder="Secret value">
+            </div>
+            <div class="f">
+                <label>Notes</label>
+                <textarea id="fN" class="g-input" rows="3" placeholder="Additional details..."></textarea>
+            </div>
+            <div class="msg" id="mm"></div>
+            <div class="sheet-actions">
+                <button class="g-btn g-btn-outlined" id="mC">Cancel</button>
+                <button class="g-btn g-btn-primary" id="mS">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
